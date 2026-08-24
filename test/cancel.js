@@ -320,7 +320,7 @@ _test.describe('Cancel', () => {
         let canceledError = null;
 
         {
-            using cancel = _Cancel({ // eslint-disable-line no-unused-vars -- The variable exists to test disposal.
+            using cancel = _Cancel({
                 onCancel: ({
                     error
                 }) => {
