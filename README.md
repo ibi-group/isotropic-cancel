@@ -1,7 +1,9 @@
 # isotropic-cancel
 
-[npm version](https://www.npmjs.com/package/isotropic-cancel)
-[License](https://github.com/ibi-group/isotropic-cancel/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/isotropic-cancel.svg)](https://www.npmjs.com/package/isotropic-cancel)
+[![License](https://img.shields.io/npm/l/isotropic-cancel.svg)](https://github.com/ibi-group/isotropic-cancel/blob/main/LICENSE.md)
+![](https://img.shields.io/badge/tests-passing-brightgreen.svg)
+![](https://img.shields.io/badge/coverage-100%25-brightgreen.svg)
 
 A utility that manages the cancellation of an asynchronous task with reasons, abort signals, and standardized errors.
 
