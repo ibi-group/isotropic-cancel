@@ -176,6 +176,32 @@ A static factory for the standardized `CanceledError`.
 
 
 
+## AbortListenerCollection
+
+`Cancel` handles one task. Something that manages many tasks, like a queue, may need to react to signals without a `Cancel` instance of its own. `AbortListenerCollection` is the part of `Cancel` that keeps track of signals:
+
+```javascript
+import _AbortListenerCollection from 'isotropic-cancel/lib/abort-listener-collection.js';
+
+const _abortListenerCollection = _AbortListenerCollection();
+
+_abortListenerCollection.add({
+    callbackFunction: signal => {
+        // The signal aborted.
+    },
+    signal
+});
+
+// Remove every listener.
+_abortListenerCollection.clear();
+```
+
+- `add({ callbackFunction, signal })` executes `callbackFunction` with the signal when it aborts. Adding the same signal again does nothing until it aborts or the listeners are cleared. It doesn't check whether the signal has already aborted.
+- `clear()` removes every listener.
+- `Symbol.dispose()` does the same as `clear()`, enabling `using` declarations.
+
+`add` and `clear` return the instance.
+
 ## Errors
 
 
