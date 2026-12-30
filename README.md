@@ -1,7 +1,9 @@
 # isotropic-cancel
 
-[npm version](https://www.npmjs.com/package/isotropic-cancel)
-[License](https://github.com/ibi-group/isotropic-cancel/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/isotropic-cancel.svg)](https://www.npmjs.com/package/isotropic-cancel)
+[![License](https://img.shields.io/npm/l/isotropic-cancel.svg)](https://github.com/ibi-group/isotropic-cancel/blob/main/LICENSE.md)
+![](https://img.shields.io/badge/tests-passing-brightgreen.svg)
+![](https://img.shields.io/badge/coverage-100%25-brightgreen.svg)
 
 A utility that manages the cancellation of an asynchronous task with reasons, abort signals, and standardized errors.
 
@@ -173,6 +175,32 @@ A static factory for the standardized `CanceledError`.
 - (Error): An [isotropic-error](https://github.com/ibi-group/isotropic-error) with `name` `'CanceledError'` and message `${subject} canceled`
 
 
+
+## AbortListenerCollection
+
+`Cancel` handles one task. Something that manages many tasks, like a queue, may need to react to signals without a `Cancel` instance of its own. `AbortListenerCollection` is the part of `Cancel` that keeps track of signals:
+
+```javascript
+import _AbortListenerCollection from 'isotropic-cancel/lib/abort-listener-collection.js';
+
+const _abortListenerCollection = _AbortListenerCollection();
+
+_abortListenerCollection.add({
+    callbackFunction: signal => {
+        // The signal aborted.
+    },
+    signal
+});
+
+// Remove every listener.
+_abortListenerCollection.clear();
+```
+
+- `add({ callbackFunction, signal })` executes `callbackFunction` with the signal when it aborts. Adding the same signal again does nothing until it aborts or the listeners are cleared. It doesn't check whether the signal has already aborted.
+- `clear()` removes every listener.
+- `Symbol.dispose()` does the same as `clear()`, enabling `using` declarations.
+
+`add` and `clear` return the instance.
 
 ## Errors
 
