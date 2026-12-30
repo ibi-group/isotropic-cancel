@@ -1,5 +1,40 @@
 # isotropic-cancel Changelog
 
+## 0.2.0 - 2026-12-29
+
+### Added
+
+**`AbortListenerCollection`** keeps track of listeners on abort signals. `Cancel` handles one task. Something that manages many tasks, like a queue, can use this to react to signals without a `Cancel` instance of its own:
+
+```javascript
+import _AbortListenerCollection from 'isotropic-cancel/lib/abort-listener-collection.js';
+
+const _abortListenerCollection = _AbortListenerCollection();
+
+_abortListenerCollection.add({
+    callbackFunction: signal => {
+        // The signal aborted.
+    },
+    signal
+});
+
+// Remove every listener.
+_abortListenerCollection.clear();
+```
+
+Adding the same signal again does nothing. It also supports `using` declarations. `Cancel` uses it internally, and so do `isotropic-mutex` and `isotropic-throttle`.
+
+### Changed
+
+- The README has badges now, and its license link is fixed.
+- Recommends `node ^26.15.1` / `npm ^11.21.3`.
+
+### Internal
+
+- The `lint` script includes `package.json`.
+
+The behavior of `Cancel` didn't change in this release.
+
 ## 0.1.1 - 2026-08-23
 
 ### Changed
